@@ -1,0 +1,271 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Cadence</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --card: #1c1c1c;
+      --text: #f5f5f5;
+      --muted: #9ca3af;
+      --dim: #6b7280;
+      --border: rgba(255,255,255,0.06);
+      --border-hi: rgba(255,255,255,0.1);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16,185,129,0.12);
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; }
+    body {
+      width: 360px; padding: 0; margin: 0;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+    }
+    .header {
+      padding: 14px 16px 10px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand {
+      display: flex; align-items: baseline; gap: 8px;
+      font-weight: 600; font-size: 15px;
+    }
+    .dot {
+      width: 7px; height: 7px; border-radius: 50%; display: inline-block;
+      background: var(--emerald);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; } 50% { opacity: 0.5; }
+    }
+    .by {
+      font-size: 10px; color: var(--dim); font-weight: 400;
+    }
+    .by a { color: var(--emerald); text-decoration: none; }
+    .by a:hover { text-decoration: underline; }
+    .section {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+    }
+    .section-label {
+      font-size: 10px; text-transform: uppercase;
+      letter-spacing: 0.07em; color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .input-area {
+      width: 100%; min-height: 110px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: inherit; font-size: 13px; line-height: 1.5;
+      resize: vertical; outline: none; box-sizing: border-box;
+    }
+    .input-area:focus { border-color: rgba(16,185,129,0.4); }
+    .controls {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+      margin-bottom: 8px;
+    }
+    .control {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .control-label {
+      font-size: 10px; color: var(--muted);
+      text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .control-row {
+      display: flex; align-items: center; gap: 8px;
+    }
+    .slider {
+      flex: 1; accent-color: var(--emerald);
+    }
+    .control-val {
+      font-family: 'SF Mono', monospace;
+      font-size: 11px; color: var(--text);
+      min-width: 44px; text-align: right;
+    }
+    .toggle {
+      display: flex; align-items: center; gap: 8px;
+      cursor: pointer;
+    }
+    .toggle input { accent-color: var(--emerald); }
+    .toggle-label {
+      font-size: 12px;
+    }
+    .actions {
+      padding: 12px 16px;
+      display: grid; grid-template-columns: 1fr; gap: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      padding: 10px 14px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px; font-weight: 500;
+      font-family: inherit;
+      transition: all 120ms;
+    }
+    .btn:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: var(--border-hi);
+    }
+    .btn.primary {
+      background: var(--emerald); color: white; border-color: var(--emerald);
+    }
+    .btn.primary:hover { background: #0ea374; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .status {
+      padding: 10px 16px;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      display: none;
+    }
+    .status.armed {
+      display: block;
+      color: var(--amber);
+      background: rgba(245,158,11,0.06);
+    }
+    .status.typing {
+      display: block;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .status.done {
+      display: block;
+      color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+    .progress-bar {
+      height: 3px; background: rgba(255,255,255,0.05);
+      border-radius: 2px; overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%; background: var(--emerald);
+      transition: width 80ms linear;
+    }
+
+    .profile-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      margin-bottom: 6px;
+    }
+    .profile-name {
+      font-size: 12px; font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .profile-name::before {
+      content: '◆'; color: var(--emerald); font-size: 8px;
+    }
+    .profile-meta {
+      font-size: 10px; color: var(--muted); font-family: 'SF Mono', monospace;
+    }
+    .profile-actions {
+      display: flex; gap: 6px;
+      margin-bottom: 8px;
+    }
+    .btn-mini {
+      flex: 1;
+      padding: 6px 10px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-mini:hover {
+      color: var(--text);
+      border-color: var(--border-hi);
+    }
+
+    .footer {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 10px; color: var(--dim);
+      text-align: center;
+      line-height: 1.5;
+    }
+    .footer a { color: var(--emerald); text-decoration: none; }
+    .footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <span class="dot"></span>
+      <span>Cadence</span>
+      <span class="by">by <a href="https://privatebyte.com" target="_blank">PrivateByte</a></span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Text to type</div>
+    <textarea id="text-input" class="input-area" spellcheck="false"
+              placeholder="Paste or type the text Cadence should output, then click Type into next field…"></textarea>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Settings</div>
+    <div class="controls">
+      <div class="control">
+        <span class="control-label">Speed</span>
+        <div class="control-row">
+          <input type="range" class="slider" id="speed-slider" min="0.5" max="2" step="0.1" value="1" />
+          <span class="control-val" id="speed-val">normal</span>
+        </div>
+      </div>
+      <div class="control">
+        <span class="control-label">Typo rate</span>
+        <div class="control-row">
+          <input type="range" class="slider" id="typo-slider" min="0" max="5" step="0.5" value="0.6" />
+          <span class="control-val" id="typo-val">0.6%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Typing profile</div>
+    <div class="profile-row" id="profile-row">
+      <span class="profile-name" id="profile-name">no profile (using preset)</span>
+      <span class="profile-meta" id="profile-meta">—</span>
+    </div>
+    <div class="profile-actions">
+      <button class="btn-mini" id="calibrate-btn">↻ Calibrate</button>
+      <button class="btn-mini" id="switch-btn" style="display:none;">⇄ Switch</button>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn primary" id="arm-btn">Type into next field</button>
+    <button class="btn" id="abort-btn" style="display:none;">⏹ Abort</button>
+  </div>
+
+  <div class="status" id="status">
+    <div id="status-text"></div>
+    <div class="progress-bar" id="status-bar" style="display:none;">
+      <div class="progress-fill" id="status-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Local-only. No data leaves your browser. Open-source —
+    <a href="https://github.com/zvizr/cadence" target="_blank">github.com/zvizr/cadence</a>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

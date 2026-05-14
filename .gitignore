@@ -1,0 +1,19 @@
+node_modules/
+*.log
+.DS_Store
+.env
+.env.local
+
+# Build output
+dist/
+*.zip
+*.crx
+*.pem
+
+# Local-only test data
+.cache/
+.test-data/
+
+# IDE
+.vscode/settings.json
+.idea/
